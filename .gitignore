@@ -1,0 +1,28 @@
+# ── Masters sin comprimir ──────────────────────────────
+# Deja aquí los archivos originales que bajes de Kling, Midjourney, etc.
+# Pesan decenas de MB y al repo solo debe subir la versión comprimida.
+assets/_raw/
+*.mov
+*.ProRes.mp4
+
+# Masters de audio: el FLAC pesa 33 MB por cancion.
+# Al repo solo sube audio.ogg + audio.m4a
+*.flac
+*.wav
+*.aiff
+
+# ── Sistema ────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# ── Editores ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*~
+
+# ── Temporales ─────────────────────────────────────────
+*.tmp
+*.log

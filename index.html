@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enjambre — Selector</title>
+<meta name="description" content="Diez canciones de Enjambre en seis discos. Gira la perilla.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═══ FONDO ═══ -->
+<div class="bg">
+  <video class="bg__video" id="bgVideo" muted playsinline loop preload="auto"></video>
+  <div class="bg__still" id="bgStill" aria-hidden="true"></div>
+  <div class="bg__tint" aria-hidden="true"></div>
+  <div class="bg__vignette" aria-hidden="true"></div>
+</div>
+
+<!-- ═══ ESCENA ═══ -->
+<div class="stage">
+
+  <header class="masthead">
+    <h1 class="masthead__mark">Enjambre</h1>
+    <p class="masthead__sub">Diez canciones · seis discos · 2005&ndash;2026</p>
+  </header>
+
+  <!-- portadas -->
+  <section class="shelf" aria-label="Discos">
+    <ul class="shelf__list" id="covers" role="listbox" aria-label="Selecciona un disco"></ul>
+    <p class="shelf__hint">Gira la perilla para explorar &nbsp;·&nbsp; doble clic en la portada para entrar</p>
+  </section>
+
+  <!-- consola -->
+  <section class="console">
+    <div class="console__inner">
+
+      <div class="readout">
+        <p class="readout__label">Disco seleccionado</p>
+        <h2 class="readout__title" id="albumTitle">&nbsp;</h2>
+        <p class="readout__meta"><span id="albumYear"></span><span class="readout__dot">·</span><span id="albumCount"></span></p>
+      </div>
+
+      <div class="control">
+        <p class="control__label">Selector</p>
+        <div class="dial">
+          <svg class="dial__ring" id="dialRing" viewBox="0 0 320 320" aria-hidden="true"></svg>
+          <div class="dial__knob" id="knob" role="slider"
+               tabindex="0" aria-label="Selector de disco"
+               aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="Consuelo en domingo">
+            <img class="dial__img" src="assets/ui/knob.webp" alt="" draggable="false">
+            <svg class="dial__pointer" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 4 L56.5 17 L43.5 17 Z"/>
+            </svg>
+          </div>
+          <div class="dial__shine" aria-hidden="true"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══ PANTALLA 2 · VISTA DE DISCO ═══ -->
+<section class="viewer" id="viewer" aria-hidden="true">
+
+  <button class="viewer__back" id="back" type="button">
+    <span class="viewer__arrow">&larr;</span> Volver al selector
+  </button>
+
+  <div class="viewer__grid">
+
+    <div class="viewer__id">
+      <p class="viewer__year" id="vYear"></p>
+      <h2 class="viewer__title" id="vTitle"></h2>
+      <p class="viewer__count" id="vCount"></p>
+    </div>
+
+    <ol class="tracks" id="tracks"></ol>
+
+  </div>
+
+  <!-- transporte -->
+  <div class="transport" id="transport" hidden>
+    <button class="transport__play" id="playBtn" type="button" aria-label="Reproducir">
+      <svg class="ic ic--play"  viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 L20 12 L7 20 Z"/></svg>
+      <svg class="ic ic--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.2v16H6zM13.8 4H18v16h-4.2z"/></svg>
+    </button>
+
+    <div class="transport__body">
+      <p class="transport__song" id="tSong"></p>
+      <div class="transport__bar" id="tBar" role="slider" tabindex="0"
+           aria-label="Posición de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="transport__fill" id="tFill"></div>
+      </div>
+    </div>
+
+    <p class="transport__time"><span id="tCur">0:00</span> <span class="transport__sep">/</span> <span id="tDur">0:00</span></p>
+  </div>
+
+  <audio id="player" preload="none" crossorigin="anonymous"></audio>
+
+  <!-- capa de canción: tipografía cinética, técnica [T] -->
+  <div class="songlayer" id="songlayer" aria-hidden="true">
+    <p class="songlayer__type" id="songType"></p>
+  </div>
+
+</section>
+
+<div class="grain" aria-hidden="true"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
