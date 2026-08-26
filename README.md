@@ -93,8 +93,7 @@ Eso es todo. El `.gitignore` ya bloquea `*.flac`, `*.wav` y `*.aiff`.
 
 | Acción | Qué hace |
 |---|---|
-| Clic en una portada | Previsualiza ese disco |
-| Doble clic en una portada | Entra a la vista del disco |
+| Clic en una portada | Entra a la vista del disco |
 | Clic en una canción | Enciende su capa visual |
 | Esc / Volver / atrás del navegador | Regresa al selector |
 | Arrastrar la perilla | Gira y encaja en la muesca más cercana |

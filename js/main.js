@@ -74,14 +74,13 @@ function buildCovers(){
     b.type = 'button';
     b.setAttribute('role', 'option');
     b.setAttribute('aria-selected', 'false');
-    b.title = `${a.title} (${a.year}) — doble clic para entrar`;
+    b.title = `${a.title} (${a.year}) — clic para entrar`;
     b.innerHTML =
       `<img class="cover__img" src="${a.cover}" alt="Portada de ${a.title}" draggable="false">` +
       `<span class="cover__year">${a.year}</span>`;
 
-    // un clic previsualiza · doble clic entra
-    b.addEventListener('click', () => select(i));
-    b.addEventListener('dblclick', () => goAlbum(i));
+    // un clic entra directo; la perilla es la que sirve para explorar
+    b.addEventListener('click', () => goAlbum(i));
     b.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); goAlbum(i); }
     });
